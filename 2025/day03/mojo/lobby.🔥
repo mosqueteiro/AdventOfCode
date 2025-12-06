@@ -1,0 +1,47 @@
+from sys import argv
+from pathlib import Path
+
+
+def parse_input(file: Path) -> List[List[Int]]:
+    with open(file, "r") as f:
+        raw_input = f.read()
+    batt_pack: List[List[Int]] = []
+    for line in raw_input.strip().splitlines():
+        # Is ther a functional thing here?
+        batt_pack.append([Int(batt) for batt in line])
+    return batt_pack^
+
+
+def part_1(read batt_pack: List[List[Int]]) -> Int:
+    this_pack: List[List[Int]] = []
+    for bank in batt_pack:
+        selected_batts = List[Int](length=2, fill=0)
+        idx_start: Int = 0
+        for j in range(len(bank) - 1):
+            if bank[j] > selected_batts[0]:
+                selected_batts[0] = bank[j]
+                idx_start = j + 1
+        for j in range(idx_start, len(bank)):
+            if bank[j] > selected_batts[1]:
+                selected_batts[1] = bank[j]
+        this_pack.append(selected_batts^)
+
+    joltage = 0
+    for bank in this_pack:
+        # print("[", ", ".join(bank), "]", sep="")
+        joltage += bank[0] * 10 + bank[1]
+    return joltage
+
+
+def main():
+    print("Advent of Code day 3: Lobby")
+    args = [arg for arg in argv()]
+    file = Path(args[1])
+    if not file.is_file():
+        raise "File Not Found"
+
+    batt_pack = parse_input(file)
+
+    if "--part1" in args:
+        joltage_1 = part_1(batt_pack)
+        print("Joltage:", joltage_1)
