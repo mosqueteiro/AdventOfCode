@@ -1,0 +1,85 @@
+from sys import argv
+from pathlib import Path
+
+
+@register_passable
+@fieldwise_init
+struct RedTile(ImplicitlyCopyable, Movable):
+    var x: Int
+    var y: Int
+
+    fn load_simd[simdtype: DType = DType.float32](self) -> SIMD[simdtype, 2]:
+        return SIMD[simdtype, 2](self.x, self.y)
+
+
+struct Rectangle[area_type: DType = DType.float32](
+    Comparable, Copyable, Movable
+):
+    var corner_a: RedTile
+    var corner_b: RedTile
+    var area: Scalar[area_type]
+
+    fn __init__(out self, corner_a: RedTile, corner_b: RedTile):
+        self.corner_a = corner_a
+        self.corner_b = corner_b
+        distance = (
+            abs(
+                self.corner_a.load_simd[area_type]()
+                - self.corner_b.load_simd[area_type]()
+            )
+            + 1
+        )
+        self.area = distance.reduce_mul()
+        print(
+            corner_a.load_simd[area_type](),
+            "-",
+            corner_b.load_simd[area_type](),
+            ":",
+            self.area,
+        )
+
+    fn __eq__(self, rhs: Rectangle[area_type]) -> Bool:
+        return self.area == rhs.area
+
+    fn __lt__(self, rhs: Rectangle[area_type]) -> Bool:
+        return self.area < rhs.area
+
+
+def parse_input(file: Path) -> List[RedTile]:
+    with open(file, "r") as f:
+        raw_input = f.read()
+    red_tiles: List[RedTile] = []
+    for tile in raw_input.strip().splitlines():
+        coords = [Int(x) for x in tile.split(",")]
+        red_tiles.append(RedTile(coords[0], coords[1]))
+    return red_tiles^
+
+
+def part_1[atype: DType = DType.float32](red_tiles: List[RedTile]) -> Int:
+    rectangles = List[Rectangle[atype]]()
+    for i in range(len(red_tiles)):
+        for j in range(i + 1, len(red_tiles)):
+            rectangles.append(Rectangle[atype](red_tiles[i], red_tiles[j]))
+
+    sort(rectangles)
+    ref largest = rectangles[-1]
+    print(
+        "Largest:",
+        largest.corner_a.load_simd(),
+        "-",
+        largest.corner_b.load_simd(),
+        largest.area,
+    )
+    return Int(rectangles[-1].area)
+
+
+def main():
+    args = [arg for arg in argv()]
+    file = Path(args[1])
+    if not file.is_file():
+        raise Error("File Not found:", file)
+    red_tiles = parse_input(file)
+
+    if "--part1" in args:
+        max_rect_area = part_1(red_tiles)
+        print("The largest area of all rectangles:", max_rect_area)

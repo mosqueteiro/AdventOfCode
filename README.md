@@ -17,9 +17,16 @@ Repo for holding my Advent of Code challenges. Years are organized in directorie
 ### 2025
 | Day | Complete |
 |-----|----------|
-| 1   | ⭐⭐     |
-| 2   | ⭐       |
-| 3   | ⭐       |
+|  1  | ⭐⭐     |
+|  2  | ⭐       |
+|  3  | ⭐       |
+|  4  |         |
+|  5  |         |
+|  6  |         |
+|  7  |         |
+|  8  |         |
+|  9  | ⭐       |
+| 10  |         |
 
 ### [2024](https://github.com/mosqueteiro/AdventOfCode/tree/2024)
 | Day | Complete |
