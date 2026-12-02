@@ -18,6 +18,7 @@ Repo for holding my Advent of Code challenges. Years are organized in directorie
 | Day | Complete |
 |-----|----------|
 |  1  | ⭐⭐     |
+|  2  | ⭐⭐     |
 
 ### 2025
 | Day | Complete |
