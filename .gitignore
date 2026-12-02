@@ -4,6 +4,9 @@
 # Ignore py compilation files
 **.pyc
 
+# Ignore marimo files
+**/__marimo__/
+
 # Ignore AOC input files
 *input.txt
 
