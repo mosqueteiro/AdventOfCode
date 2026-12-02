@@ -14,6 +14,11 @@ Repo for holding my Advent of Code challenges. Years are organized in directorie
 
 ## Current Challenges
 
+### 2026
+| Day | Complete |
+|-----|----------|
+|  1  | ⭐⭐     |
+
 ### 2025
 | Day | Complete |
 |-----|----------|
